@@ -31,11 +31,15 @@
 - Cause: the `.exe` is unsigned (the workflow has no signing step). Plan §2 took "unsigned `.exe` is OK" as given, so the first risk in plan §9 has happened.
 - Likely next failure, **not tested on our build**: Explorer's Extract All marks every file as downloaded, and .NET Framework refuses marked DLLs, so pywebview (via pythonnet) crashes at start. Same stack, same crash: [dragonballls/AutoRewarder#12](https://github.com/dragonballls/AutoRewarder/pull/12), [abrignoni/GLEAPP#199](https://github.com/abrignoni/GLEAPP/pull/199). Session 1's laptop steps missed "unblock the zip before extracting".
 - Paid signing is not a quick fix: new files still get the warning until reputation builds ([Microsoft signing options](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)).
-- IT request drafted in chat. Kept out of this repo because the repo is public.
+- You chose a new route: **our own Obsidian plugin** (logged in `decisions.md`, lesson in `lessons.md`).
+- Plan §8 Q1 answered: `[ ] task` without a dash; mostly in date folders, some in other notes; date folders hold notes and subfolders. Community plugins state on the laptop unknown.
+- Checked the plugin route against Obsidian's docs and API types (1.14.4), then drafted plan v2. Main finding: Obsidian recognises only list items as tasks, so dash-less lines need our own parser.
+- Obsidian is not installed on the Mac.
+- IT request drafted in chat (now about the plugin). Kept out of this repo because the repo is public.
 
-**Where we stopped:** waiting for IT. M0 can't finish until they answer.
+**Where we stopped:** plan v2 (Obsidian plugin) is drafted and waits for your approval. No code written.
 
 **Next steps**
-1. You: send the IT request. Don't run the app another way before the answer.
-2. You: answer plan §8 Q1 with a fake folder tree. That unblocks the fake vault generator, an M0 task that needs no laptop.
-3. After IT answers: log the delivery route in `decisions.md`, re-test, then add the lesson to `lessons.md`.
+1. You: approve plan v2 or change D1–D5 (plan §8).
+2. You: send the IT request, and on the laptop note the Community plugins state and the Obsidian version. Nothing goes on the laptop before IT's yes.
+3. You: install Obsidian on the Mac. Then Claude builds the fake vault generator and the plugin skeleton (M0 tasks 4–5).

@@ -1,126 +1,205 @@
-# Executive Assistant — Plan
+# Executive Assistant — Plan v2 (Obsidian plugin)
 
-> Status: **APPROVED 2026-11-26 with stack A** (FastAPI + React/Tailwind in pywebview, PyInstaller via GitHub Actions).
-> Created: 2026-11-26 · Mode: **builder** (Claude writes the code; RAG/retrieval design explained as we go)
+> Status: **DRAFT v2, waiting for your approval** (2026-11-29). Nothing gets built until you approve it.
+> Replaces v1 (Windows app, approved 2026-11-26), which you can still read at tag [`v0.0.1`](https://github.com/revanthsaie/executiveAssistant/blob/v0.0.1/docs/plan.md).
+> Mode: **builder** (Claude writes the code; retrieval design explained as we go)
 
 ---
 
+## 0. What changed and why
+
+The work laptop doesn't allow v1's unsigned `.exe` (tested 2026-11-29). Obsidian is already on that laptop and runs plugins, so v2 delivers the same product as **our own Obsidian plugin**.
+
+```mermaid
+flowchart LR
+    G["Same goal:<br/>tasks at a glance, find notes, daily briefing"]
+    G --> V1["v1: Windows app<br/>unsigned .exe in an 18.6 MB zip"] --> X["Blocked by IT"]
+    G --> V2["v2: Obsidian plugin<br/>three text files"] --> Q["Needs IT's yes,<br/>but no .exe and no installer"]
+```
+
+| | v1: Windows app | v2: Obsidian plugin |
+|---|---|---|
+| Runs in | Its own window (pywebview) | A view inside Obsidian |
+| Reads the vault | Our own file scanner | Obsidian's API |
+| Watching files, opening notes, saving settings | We build it | Obsidian provides it |
+| Index | SQLite file | In memory (M1), IndexedDB when needed (M3) |
+| Language | Python + TypeScript | TypeScript |
+| **Kept from v1** | – | Goal, read-only rule, tasks parsed without AI, React UI, local AI first, Haiku opt-in, milestones M1–M4 |
+
+**What it costs:** the data and AI logic moves from Python, where you are strongest, to TypeScript, so you will maintain less of it yourself. It is not a restart: what we drop is a hello window, about 140 lines of Python (§10).
+
 ## 1. Goal
 
-A **Windows desktop app** for the work laptop that sits on top of your Obsidian vault and:
+An **Obsidian plugin** for the work laptop that sits on your vault and:
 
 1. Shows **every task at a single glance** in a clean dashboard, without you hunting through dated folders.
 2. Lets you **find the right note** fast: keyword search first, then "ask a question, get an answer with links to the notes".
 3. Gives you a **daily briefing**: what's open, what's getting old, and what you wrote yesterday.
 
-**Done for v1.0 (portfolio-ready):** you use it every working day for a week without opening the vault folders by hand to find tasks or notes.
+**Done for v1.0 (portfolio-ready):** you use it every working day for a week without opening the vault folders by hand to find tasks or notes. *(Unchanged from v1.)*
 
-## 2. Facts this plan is built on (from you, 2026-11-26)
+## 2. Facts this plan is built on (from you)
 
-| Topic | Answer |
-|---|---|
-| Purpose | A tool for your day job, not side income and not a learning project |
-| Vault | Obsidian, on the **Windows work laptop**, many folders and growing |
-| Task format | Folders named `YYYY-MM-DD`. `[ ]` = open / in progress, `[X]` = done |
-| AI | **Local first.** Enterprise Claude **Haiku** available as an optional fallback |
-| Laptop | 16 GB RAM, no GPU |
-| Delivery | Develop on the Mac → push to GitHub → download the `.exe` on the work laptop. Unsigned `.exe` is OK |
-| Python | 3.12, conda env `executiveAssistant` |
-| secondBrain | Paused while this project runs |
+| Topic | Answer | Date |
+|---|---|---|
+| Purpose | A tool for your day job, not side income and not a learning project | 26 Nov |
+| Vault | Obsidian, on the Windows work laptop, many folders and growing | 26 Nov |
+| Status marks | `[ ]` = open or in progress, `[X]` = done | 26 Nov |
+| Task lines | `[ ] task`, **without a dash** in front | 29 Nov |
+| Where tasks are | Mostly in `YYYY-MM-DD` folders, some in other notes | 29 Nov |
+| Inside a date folder | Notes **and** subfolders | 29 Nov |
+| Community plugins on the work laptop | Unknown, checked in M0 | 29 Nov |
+| Unsigned `.exe` on the work laptop | Not allowed | 29 Nov |
+| AI | Local first. Enterprise Claude Haiku as an optional fallback | 26 Nov |
+| Laptop | 16 GB RAM, no GPU | 26 Nov |
+| Repo | Public | 26 Nov |
+| secondBrain | Paused while this project runs | 26 Nov |
+
+**Consequence of the task format:** Obsidian's API recognises a task only when it is a list item ([`ListItemCache.task`, API 1.14.4](https://github.com/obsidianmd/obsidian-api/blob/master/obsidian.d.ts)). `[ ] task` without a dash is plain text to Obsidian, so its own task search can't see yours and the plugin needs its **own line parser**. The parser also reads `- [ ] task`, so you can switch to that form at any time.
 
 ## 3. Scope
 
 **In scope (v1.0)**
-- Pick the vault folder once; the app remembers it.
-- Read-only scan of all `.md` files → parse tasks and notes into a local SQLite index.
-- Task dashboard: open tasks grouped by date folder, oldest first; done vs open counts; filter by folder or text; click to open the note in Obsidian.
-- Auto-refresh when files change.
-- Keyword search across notes with highlighted snippets.
-- "Ask my vault": answers from a local model with citations (links to the source notes), plus a per-question **"Use Haiku"** toggle.
-- Daily briefing screen.
+- A dashboard view that opens from a ribbon icon or the command palette.
+- Read-only scan of all `.md` notes in the vault.
+- Open tasks grouped by date folder, oldest first. A task's date is the nearest `YYYY-MM-DD` folder above its note. Notes with no such folder go in a "No date" group at the end; dates are never guessed from file timestamps.
+- Counts of open and done tasks; filter by text or folder; click a task to open its note at that line.
+- Auto-refresh when notes change.
+- Ranked keyword search with highlighted snippets (M2).
+- "Ask my vault": local answers with links to the source notes, plus a per-question **"Use Haiku"** toggle (M3).
+- Daily briefing view (M4).
 
 **Out of scope (v1.0) → `BACKLOG.md`**
-- Writing to the vault (ticking tasks done from the app). The app stays **read-only**, so Obsidian remains the single source of truth and the app can never damage a note.
-- Email / calendar integration.
-- Mobile, Mac builds, multi-user, sync.
-- Code signing / a proper installer (a plain `.exe` folder or zip is enough for v1).
+- Writing to notes (ticking tasks done). The plugin stays **read-only**.
+- Publishing to Obsidian's community plugin directory.
+- Mobile, email and calendar integration, multi-user, sync.
 
 ## 4. Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Laptop["Windows work laptop (nothing leaves it by default)"]
-        V[(Obsidian vault<br/>.md files)]
-        subgraph App["ExecutiveAssistant.exe"]
-            UI["UI: React + Tailwind<br/>(in a pywebview window)"]
-            API["FastAPI (local only,<br/>127.0.0.1)"]
-            IDX["Indexer<br/>scan · parse tasks · chunk"]
-            DB[("SQLite<br/>tasks · notes · FTS5 · vectors")]
+    subgraph L["Work laptop, inside Obsidian"]
+        V[("Vault<br/>.md notes")]
+        subgraph P["Plugin: main.js"]
+            R["vaultReader<br/>list · read · watch · open<br/>(the only code that touches the vault)"]
+            T["taskParser<br/>pure functions"]
+            I["taskIndex<br/>group · count · filter"]
+            UI["Dashboard view<br/>React"]
+            S["Search index (M2)"]
+            A["Ask my vault (M3)"]
         end
-        OL["Ollama<br/>small LLM + embedding model"]
+        O["Ollama (M3, if IT allows it)"]
     end
-    H["Claude Haiku<br/>(enterprise key, opt-in per question)"]
+    H["Claude Haiku (M3, opt-in per question)"]
 
-    V -- watch & read --> IDX --> DB
-    UI <--> API
-    API <--> DB
-    API -- embed / answer --> OL
-    API -. only when you toggle it .-> H
+    V -- read only --> R --> T --> I --> UI
+    R -- note changed --> T
+    UI -- open note at line --> R
+    R --> S --> A
+    A -- "127.0.0.1 only" --> O
+    A -. "only when you toggle it" .-> H
 ```
 
 ```mermaid
 flowchart LR
-    Mac["Mac: write code"] -- git push / tag --> GH["GitHub"]
-    GH --> CI["GitHub Actions<br/>windows-latest runner<br/>builds UI + PyInstaller .exe"]
-    CI --> REL["GitHub Release<br/>ExecutiveAssistant.zip"]
-    REL -- download --> Win["Work laptop"]
+    Mac["Mac: write code,<br/>test in Obsidian on a fake vault"] -- tag --> CI["GitHub Actions (Linux)<br/>builds the plugin"]
+    CI --> REL["GitHub Release<br/>zip: main.js, manifest.json, styles.css"]
+    REL -- "after IT's yes" --> Win["Work laptop:<br/>unzip into .obsidian/plugins"]
 ```
 
-**Key design idea:** tasks need **no AI at all.** `[ ]`/`[X]` plus the folder date is structured data, so parsing it is a deterministic job (regex → table → dashboard). It is instant, free and never wrong in the way an LLM can be. AI is used only where it adds value: answering questions over free text.
+**How it works**
+- A plugin is `main.js` + `manifest.json` (+ `styles.css`) in the vault's `.obsidian/plugins/<id>` folder. [Build a plugin](https://docs.obsidian.md/Plugins/Getting+started/Build+a+plugin), [release guide](https://docs.obsidian.md/Plugins/Releasing/Release+your+plugin+with+GitHub+Actions)
+- React mounts inside Obsidian's `ItemView`, as the official guide shows. [React guide](https://docs.obsidian.md/Plugins/Getting+started/Use+React+in+your+plugin)
+- Notes are listed with `getMarkdownFiles()` and read with `cachedRead()`, which is meant for content you only display. [Vault guide](https://docs.obsidian.md/Plugins/Vault)
+- `metadataCache.on('changed')` hands over the changed note **with its text**, so a refresh needs no extra read. It doesn't fire on renames, so renames and deletes use vault events. [API reference](https://docs.obsidian.md/Reference/TypeScript+API/MetadataCache/on('changed'))
+- Opening a note at an exact line uses `openLinkText` with `eState: { line }`. The `line` key is undocumented, so it's **NOT VERIFIED**; M1 tests it and falls back to the Editor API.
 
-**Retrieval plan (FDE-relevant):** a hybrid search. First **keyword search** with SQLite FTS5 (instant on CPU, great for names and IDs). Then **semantic search** with local embeddings (finds "that note about the vendor delay" when you don't remember the words). The best chunks from both go to the LLM, which must cite them.
+**Key design idea (unchanged):** tasks need **no AI**. A status mark plus a folder date is structured data, so a deterministic parser handles it.
+
+**Parser rules**
+
+| Line in a note | Result |
+|---|---|
+| `[ ] call the vendor` | open |
+| `[X] send the report` or `[x] …` | done |
+| `- [ ] …`, `* [ ] …`, `1. [ ] …`, indented lines | same as above |
+| `[/] …` or any other single mark | "unknown status": shown in a diagnostics count, never dropped silently |
+| `[X](https://…)`, `[[Note]]` | ignored, these are links |
+| `text with [ ] in the middle` | ignored |
+| anything inside a fenced code block | ignored |
+
+**Modules**
+
+| File | Job | Uses Obsidian's API |
+|---|---|---|
+| `src/main.ts` | Registers the view, ribbon icon and command | yes |
+| `src/obsidian/vaultReader.ts` | List, read, watch, open. The only file that touches the vault | yes, read-only |
+| `src/core/taskParser.ts` | Text → tasks | no |
+| `src/core/taskIndex.ts` | Keep, group, count and filter tasks | no |
+| `src/view/DashboardView.tsx` | Obsidian view that mounts React | yes |
+| `src/ui/` | React components | no |
+
+`core/` and `ui/` don't import Obsidian, so they could move to another host later without a rewrite.
 
 ## 5. Tech choices and trade-offs
 
-### 5.1 Desktop stack — **your decision**
+### 5.1 D1: build tool — **your decision**
 
-| Option | UI quality | Languages | Build from Mac? | Notes |
-|---|---|---|---|---|
-| **A. FastAPI + React/Tailwind in pywebview, PyInstaller** (recommended) | ★★★ fully custom, modern | Python + TypeScript | Via GitHub Actions Windows runner | Python half is yours to read and maintain; I write the React half |
-| B. Flet (Python, Flutter-rendered) | ★★ Material look, less custom | Python only | Via Windows runner only (`flet build windows` runs on Windows only) | ~189 MB build reported; simplest mental model |
-| C. Tauri + Python sidecar | ★★★ | Rust + TS + Python | Experimental NSIS cross-compile; Windows runner is the reliable path | Smallest binary, but three languages is overkill here |
+| Option | For | Against |
+|---|---|---|
+| **A. esbuild** (recommended) | It's the official template, so every Obsidian doc applies as written. [Sample plugin](https://github.com/obsidianmd/obsidian-sample-plugin) | One new tool in the repo |
+| B. Vite 8 library mode | Already in the repo | Must be bent into a single CommonJS file with Obsidian marked external; no official plugin guide uses it. [Vite library mode](https://vite.dev/guide/build#library-mode) |
 
-Why A: you asked for a "wonderful UI", and the web stack gives the most control over that. The data and AI logic stays in Python, where you are strongest.
+### 5.2 D2: styling — **your decision**
 
-Facts behind the table:
-- PyInstaller is not a cross-compiler; Windows `.exe` files must be built on Windows. Building Windows binaries under macOS is unsupported (the FAQ suggests Wine). [PyInstaller usage](https://pyinstaller.org/en/stable/usage.html), [PyInstaller FAQ](https://github.com/pyinstaller/pyinstaller/wiki/FAQ)
-- Building per-OS on a GitHub Actions matrix is a known pattern. [sparrow0hawk blog](https://sparrow0hawk.github.io/cross-compile-w-gh-actions/)
-- `flet build windows` runs on Windows only and needs Visual Studio 2022; a user measured the output at ~189 MB. [Flet Windows docs](https://docs.flet.dev/publish/windows)
-- Tauri v2: MSI needs Windows; NSIS cross-compile from macOS is possible but experimental, with no signing. [Tauri Windows installer](https://v2.tauri.app/distribute/windows-installer/), [Tauri v1 cross-platform](https://v1.tauri.app/v1/guides/building/cross-platform)
-- pywebview + PyInstaller: build the React app, then bundle the build folder with `--add-data`. Change Vite's output folder so it doesn't clash with PyInstaller's `dist`. [pywebview freezing guide](https://sources.debian.org/src/python-pywebview/6.1%2Bdfsg-1/docs/guide/freezing.md)
-- pywebview uses Microsoft Edge WebView2 on Windows, which ships with Windows 11. **NOT VERIFIED.** M0 tests it on your laptop.
+| Option | For | Against |
+|---|---|---|
+| **A. Plain CSS with Obsidian's variables** (recommended) | Follows your theme and dark mode, and is what the guidelines ask for. [Plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines) | More CSS written by hand (by me) |
+| B. Tailwind 4 with a prefix and no Preflight | Faster styling. [Tailwind Preflight](https://tailwindcss.com/docs/preflight) | Tailwind puts its classes in a cascade layer, and un-layered styles always beat layered ones ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)). Wherever Obsidian styles an element, Tailwind could lose (**NOT VERIFIED** in Obsidian) |
 
-### 5.2 Local AI
+### 5.3 D3: is M2 still worth it? — **your decision**
+
+Obsidian already has keyword search with path, line and task operators and result context ([Search](https://obsidian.md/help/plugins/search)). Rebuilding that would waste your time.
+
+| Option | For | Against |
+|---|---|---|
+| **A. Keep M2, but only as a ranked index** (recommended) | M3's "ask my vault" needs a ranked index anyway. [MiniSearch](https://github.com/lucaong/minisearch) is in-memory, has no dependencies, and does prefix and fuzzy matching | Some overlap with Obsidian's search |
+| B. Drop M2, go straight to M3 | Saves about two weeks | M3 becomes the riskiest milestone with no search to fall back on |
+
+### 5.4 Local AI (M3, mostly unchanged)
 
 | Piece | Choice | Why |
 |---|---|---|
-| Runtime | **Ollama** (native Windows app, falls back to CPU when there's no GPU) | [Ollama Windows docs](https://docs.ollama.com/windows) |
-| Answer model | `qwen3:4b` (~2.5 GB) or `llama3.2:3b` (~2.0 GB); picked by a quality test in M3 | Sizes from a third-party guide. [aiweekly guide](https://aiweekly.co/learning-ai/generative-ai/how-to-run-llms-locally-with-ollama) |
-| Embeddings | `nomic-embed-text` via `/api/embed` | Same guide |
-| Fallback | Claude Haiku via your enterprise key, **off by default**, toggled per question | Better answers when the local one is weak |
+| Runtime | **Ollama**, if IT allows it | [Ollama Windows docs](https://docs.ollama.com/windows) |
+| Answer model | `qwen3:4b` or `llama3.2:3b`, picked by a quality test in M3 | Sizes from a third-party guide. [aiweekly guide](https://aiweekly.co/learning-ai/generative-ai/how-to-run-llms-locally-with-ollama) |
+| Embeddings | `nomic-embed-text` via `/api/embed`, vectors kept in IndexedDB outside the vault folder | Same guide; storage design **NOT VERIFIED** |
+| Retrieval | Keyword (M2 index) + semantic, best chunks of both go to the model, which must cite them | Hybrid search, as in v1 |
+| Connection | Streaming `fetch`. Ollama accepts `app://*` origins by default ([source](https://github.com/ollama/ollama/blob/main/envconfig/config.go)). That Obsidian's origin is `app://obsidian.md` is **NOT VERIFIED**; M3 tests it. Fallback: Obsidian's `requestUrl`, which has no CORS limits ([docs](https://docs.obsidian.md/Reference/TypeScript+API/requestUrl)) but can't stream (**NOT VERIFIED**) | Streaming matters because CPU answers are slow |
+| Fallback model | Claude Haiku, **off by default**, toggled per question | Better answers when the local one is weak |
 
-**Be realistic:** CPU-only generation is slow. One source puts a 7B model at about 8 tokens/sec on an i7 and calls it too slow for interactive use. [learnAI ch.5](https://kshirol-dev.github.io/learnAI/SmallModelsLocalAI/05-ollama.html) A 3–4B model will be faster, but expect answers to take several seconds. That is why keyword search (instant) ships first, and why the Haiku toggle exists.
+**Be realistic (unchanged):** CPU-only generation is slow. One source puts a 7B model at about 8 tokens/sec on an i7. [learnAI ch.5](https://kshirol-dev.github.io/learnAI/SmallModelsLocalAI/05-ollama.html) A 3–4B model will be faster, but expect several seconds per answer.
 
-### 5.3 Build / CI cost
-- Private repo: Windows minutes count **2×** against the free 2,000 min/month (≈1,000 Windows minutes). Public repos are free. The default spending limit is $0, so you can't be charged by accident. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
-- Measured build time: **~1.5 min** per release (v0.0.1, 2026-11-26). Public repo, so the minutes are free anyway. [Run log](https://github.com/revanthsaie/executiveAssistant/actions/runs/45685239705)
+### 5.5 Build cost
+Standard GitHub-hosted runners are free for public repos, and v2 needs only a Linux runner. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 
-## 6. Data safety (work data)
+## 6. Data safety and IT
 
-- The repo contains **no real notes, ever.** Development uses a **fake sample vault** (`sample_vault/`) that mimics your folder and task format.
-- The app only reads the vault and binds its API to `127.0.0.1`, so nothing on the network can reach it.
-- Nothing goes to Haiku unless you tick the toggle for that question. The UI shows exactly which note snippets will be sent.
-- The enterprise API key lives in a local config file on the laptop, never in Git.
+**The gate: nothing is installed on the work laptop until IT says yes in writing.** Building and testing on the Mac with fake notes needs nobody's permission.
+
+What IT should know, and what we do about it:
+
+| Fact | What we do |
+|---|---|
+| Obsidian can't restrict a plugin: it gets the same access as Obsidian, and community plugins can read files and use the internet ([Plugin security](https://obsidian.md/help/plugin-security)) | One module reads the vault, and nothing writes to notes. A lint check bans every write call, and every network call until M3 |
+| Plugins that aren't in the official directory aren't reviewed by Obsidian ([Teams security](https://obsidian.md/help/teams/security)) | Source is public and readable. Each release zip gets a build attestation that ties it to its commit ([GitHub](https://docs.github.com/en/actions/concepts/security/artifact-attestations)) |
+| Restricted mode is on by default and must be off for any community plugin ([Plugin security](https://obsidian.md/help/plugin-security)) | Asked in the IT request; checked in M0 |
+| Obsidian is free for commercial use ([Licence](https://obsidian.md/license)) | Nothing to buy |
+
+Rules for the code:
+- The repo contains **no real notes, ever**. Development uses a generated fake vault.
+- The plugin never writes to notes. It saves only its own settings, in its own `data.json`.
+- M0–M2 contain **no network code at all**. M3 talks to Ollama on `127.0.0.1`, and to Haiku only for a question where you tick the toggle; the UI shows which snippets will be sent.
+- API key: not in `data.json`, which is plaintext inside the vault folder. Obsidian's `SecretStorage` (since 1.11.4) keeps secrets in local storage keyed to the vault; encryption isn't documented, so we decide in M3. [Secret storage guide](https://docs.obsidian.md/plugins/guides/secret-storage)
 
 ## 7. Milestones
 
@@ -128,34 +207,70 @@ Time budget: 1–2 h weekday evenings, ~3 h/day at weekends. Each task is 30–6
 
 | # | Milestone | Done when | Target |
 |---|---|---|---|
-| **M0** | **De-risk spike** | A "hello" pywebview `.exe`, built by GitHub Actions, opens on your work laptop. Ollama install allowed and runs one prompt there | **Sun 2026-11-30** |
-| **M1** | **Task dashboard** | Pick vault → every `[ ]` task listed by date folder, oldest first, with counts, filters, click-to-open in Obsidian, auto-refresh. Works on the real vault | **Sun 2026-12-13** |
-| **M2** | **Keyword search** | Type words → matching notes with highlighted snippets in < 0.5 s; filter by folder/date | **Sun 2026-12-27** (holiday buffer) |
-| **M3** | **Ask my vault** | Ask a question → local answer with clickable citations; Haiku toggle works; model picked by a small test set | **Sun 2027-01-17** |
-| **M4** | **Daily briefing → v1.0** | Morning screen: open tasks, tasks open > N days, yesterday's notes. One week of daily use | **Sun 2027-01-31** |
+| **M0** | **De-risk spike** | A "hello" view opens in Obsidian **on the work laptop** and shows the note count. Ollama runs one prompt there, or IT has said no to it | **Sun 2026-12-06** (was 30 Nov) |
+| **M1** | **Task dashboard** | Every open task listed by date folder, oldest first, with counts, filters, click-to-open at the line, auto-refresh. Works on the real vault. First scan of 2,000 fake notes in under 2 s on the Mac | **Sun 2026-12-13** |
+| **M2** | **Keyword search** | Type words → ranked notes with highlighted snippets in < 0.5 s; filter by folder or date | **Sun 2026-12-27** (holiday buffer) |
+| **M3** | **Ask my vault** | Ask a question → local answer with clickable links to notes; Haiku toggle works; model picked by a small test set | **Sun 2027-01-17** |
+| **M4** | **Daily briefing → v1.0** | Morning view: open tasks, tasks open > N days, yesterday's notes. One week of daily use | **Sun 2027-01-31** |
 
-M0 comes first because the biggest risks are about your **laptop** (WebView2, IT policy, Ollama), not about code. If something is blocked, we find out in 4 days, not 4 weeks.
+Only M0 moves. M1 keeps its date because Obsidian already provides file reading, change events and opening notes, which v1 had to build. If IT hasn't answered by 6 Dec, M0 stays open and you decide whether M1 coding starts on the Mac meanwhile.
 
 ### M0 task breakdown
-1. Project skeleton, Git, conda env ✅ (env pending the `~/.conda` permission fix)
-2. Fake sample vault generator matching your format
-3. Minimal FastAPI + pywebview "hello" window running on the Mac
-4. GitHub repo + Actions workflow that builds the Windows `.exe` and attaches it to a Release
-5. You: download → run on the work laptop; install Ollama → run one prompt. Report back
 
-## 8. Open questions (answer before M1 starts)
+| # | Task | Who | Time |
+|---|---|---|---|
+| 1 | Approve this plan (D1–D5 in §8) | You | 10 min |
+| 2 | Send the IT request. On the laptop, note the Community plugins state and the Obsidian version | You | 10 min |
+| 3 | Install Obsidian on the Mac (not installed today) | You | 10 min |
+| 4 | Fake vault generator, `scripts/make_sample_vault.py`, matching §2 | Claude | 30–60 min |
+| 5 | Plugin skeleton: manifest, build, React hello view with the note count | Claude | 30–60 min |
+| 6 | Load it in Obsidian on the Mac and check it | Both | 30 min |
+| 7 | Lint check: no write calls, no network calls | Claude | 30 min |
+| 8 | Retire the `.exe` code (§10); update README, `environment.yml`, `.gitignore` | Claude | 30–60 min |
+| 9 | Release workflow: zip of the three files + attestation; release `v0.0.2` | Claude | 30–60 min |
+| 10 | **After IT's yes:** install on the laptop, open the view, run one Ollama prompt if allowed | You | 30 min |
 
-1. **Folder structure:** Are tasks only inside `YYYY-MM-DD` folders, or anywhere? Is a date folder one day's notes (several `.md` files), or one note per folder? Are lines written `[ ] task` or `- [ ] task`? *A fake example tree with made-up names is perfect; please don't paste real work content.*
-2. **Enterprise Claude access:** a direct Anthropic API key, or a company gateway URL? Does company policy allow sending work note snippets to it?
-3. **Ollama:** Are you allowed to install it on the work laptop? (M0 checks this too.)
-4. **GitHub repo: public or private?** Private is my recommendation (work tool, free minutes are enough).
-5. ~~**Desktop stack**~~ → **A** (approved 2026-11-26)
+## 8. Decisions and open questions
+
+**Decide when approving**
+
+| # | Decision | My recommendation |
+|---|---|---|
+| D1 | Build tool | esbuild |
+| D2 | Styling | Plain CSS with Obsidian's variables |
+| D3 | M2 | Keep, as the ranked index M3 needs |
+| D4 | `.exe` code | Remove from `develop`; it stays at tag `v0.0.1` (§10) |
+| D5 | Dates | M0 → Sun 6 Dec 2026, M1–M4 unchanged |
+
+**Open**
+1. **IT:** may a self-written plugin run in Obsidian on the laptop? May community plugins be turned on? Is Ollama allowed? May note excerpts go to the enterprise Claude account? (All in the IT request.)
+2. **Community plugins state and Obsidian version** on the laptop (M0 task 2). The version sets `minAppVersion` in the manifest.
+3. **Enterprise Claude access:** a direct API key or a company gateway URL? (Needed by M3.)
+4. **Where the vault folder is synced, if at all** (OneDrive, Git, none). It decides where M3's index may live. (Needed by M3.)
+
+Answered: folder structure and task format (29 Nov, §2); public repo (26 Nov).
 
 ## 9. Risks
 
 | Risk | Mitigation |
 |---|---|
-| IT blocks the `.exe`, WebView2 or Ollama | M0 finds out first. Fallback: run as a local web app in the browser; Haiku-only mode |
-| Local model answers are poor or slow | Keyword search ships first; Haiku toggle; model test set in M3 |
-| Vault format varies more than expected | Parser driven by a fake sample vault plus your example tree; unknown lines are logged, not crashed on |
-| Losing interest mid-way | Each milestone ships something you use daily; M1 alone solves the "can't track tasks" pain |
+| IT says no to a self-written plugin | No-code fallback: write tasks as `- [ ] task`. Obsidian's own `task-todo:` search then finds open tasks, and a `query` block keeps that search in a note ([Search](https://obsidian.md/help/plugins/search)). The plugin would still work in a personal vault |
+| Community plugins can't be turned on, or `.obsidian` isn't writable | M0 finds out first (tasks 2 and 10) |
+| A plugin bug slows Obsidian down | Scan in small batches after startup; targets in M1; Obsidian can disable the plugin in Settings |
+| Local answers are poor or slow | M2 ships first; Haiku toggle; model test set in M3 |
+| Notes vary more than expected | Parser rules in §4, fake vault that covers them, unknown marks counted instead of dropped |
+| Obsidian or API changes | Pin `minAppVersion`; the sample plugin and API types are versioned |
+| Losing interest mid-way | Each milestone ships something you use daily; M1 alone solves "can't track tasks" |
+
+## 10. What happens to the Windows app's code (D4)
+
+Nothing is deleted until you approve D4. Everything stays readable at tag `v0.0.1`.
+
+| Today | v2 |
+|---|---|
+| `src/executive_assistant/`, `run_app.py`, `executive_assistant.spec`, `pyproject.toml` | Removed from `develop` |
+| `frontend/` | Removed. Its only screen is a hello page; React stays as the UI library |
+| `.github/workflows/build-windows.yml` | Replaced by a plugin release workflow |
+| `environment.yml` | Keeps Python, Node and `gh`; drops FastAPI, uvicorn, pywebview and PyInstaller |
+| Git tags | Keep `v0.1.0` style. Obsidian's directory wants tags equal to the manifest version ([release guide](https://docs.obsidian.md/Plugins/Releasing/Release+your+plugin+with+GitHub+Actions)), so that only changes if we ever publish there |
+| Plugin id | `executive-assistant` (lowercase and hyphens, can't contain "obsidian" or end in "plugin"). [Manifest](https://docs.obsidian.md/Reference/Manifest) |
