@@ -24,3 +24,18 @@
 1. On the work laptop: download the zip from the Release → unzip → run `ExecutiveAssistant\ExecutiveAssistant.exe`. Expect a window with 3 green checks (`... on Windows`). Note the startup time and any SmartScreen/IT prompt.
 2. Same laptop: install Ollama (if allowed), run `ollama run llama3.2:3b "hello"`, note how long the answer takes.
 3. Answer plan §8 Q1–3 (fake folder tree, Claude key access, Ollama allowed?). Then M0 is done and M1 (task dashboard) starts.
+
+## 2026-11-29 — Session 2: laptop test blocked
+**Done**
+- Laptop test of `v0.0.1`: **blocked by IT, no option to continue.** Not worked around.
+- Cause: the `.exe` is unsigned (the workflow has no signing step). Plan §2 took "unsigned `.exe` is OK" as given, so the first risk in plan §9 has happened.
+- Likely next failure, **not tested on our build**: Explorer's Extract All marks every file as downloaded, and .NET Framework refuses marked DLLs, so pywebview (via pythonnet) crashes at start. Same stack, same crash: [dragonballls/AutoRewarder#12](https://github.com/dragonballls/AutoRewarder/pull/12), [abrignoni/GLEAPP#199](https://github.com/abrignoni/GLEAPP/pull/199). Session 1's laptop steps missed "unblock the zip before extracting".
+- Paid signing is not a quick fix: new files still get the warning until reputation builds ([Microsoft signing options](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)).
+- IT request drafted in chat. Kept out of this repo because the repo is public.
+
+**Where we stopped:** waiting for IT. M0 can't finish until they answer.
+
+**Next steps**
+1. You: send the IT request. Don't run the app another way before the answer.
+2. You: answer plan §8 Q1 with a fake folder tree. That unblocks the fake vault generator, an M0 task that needs no laptop.
+3. After IT answers: log the delivery route in `decisions.md`, re-test, then add the lesson to `lessons.md`.
