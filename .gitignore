@@ -4,19 +4,15 @@
 __pycache__/
 *.pyc
 .venv/
-# Build output
+# Node / plugin build output
+node_modules/
 build/
-dist/
-*.spec.bak
-frontend/node_modules/
-frontend/build/
-# Local index / data
-*.sqlite
-*.db
-data/
+*.zip
+# Generated fake vault (scripts/make_sample_vault.py); only the placeholder is kept
+sample_vault/*
+!sample_vault/.gitkeep
 # Notebooks
 .ipynb_checkpoints/
 # OS / editor
 .DS_Store
 .vscode/
-*.egg-info/

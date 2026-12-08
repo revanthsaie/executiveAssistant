@@ -4,6 +4,9 @@ All notable changes per milestone release. Format: Added / Changed / Fixed.
 
 ## [Unreleased]
 
+### Removed
+- Windows app code (FastAPI backend, pywebview launcher, React/Vite hello screen, PyInstaller recipe, Windows build workflow). IT blocks the unsigned `.exe`; plan v2 delivers an Obsidian plugin instead. The old code stays readable at tag `v0.0.1`.
+
 ## [v0.0.1] — 2026-11-26 — M0 test build
 First Windows build, released early so the `.exe` can be tested on the work laptop (M0 de-risk spike).
 

@@ -2,10 +2,6 @@ name: executiveAssistant
 channels:
   - defaults
 dependencies:
-  - python=3.12
-  - nodejs
-  - conda-forge::gh   # GitHub CLI, from conda-forge
-  - pip
-  - pip:
-      - -e .            # installs fastapi, uvicorn, pywebview from pyproject.toml
-      - pyinstaller>=6.22
+  - python=3.12      # scripts/make_sample_vault.py (standard library only)
+  - nodejs           # builds the Obsidian plugin (npm, esbuild, TypeScript)
+  - conda-forge::gh  # GitHub CLI, from conda-forge
