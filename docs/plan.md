@@ -1,6 +1,6 @@
 # Executive Assistant — Plan v2 (Obsidian plugin)
 
-> Status: **DRAFT v2, waiting for your approval** (2026-11-29). Nothing gets built until you approve it.
+> Status: **DRAFT v2, waiting for your approval** (2026-11-29; dates moved 2026-12-09). Route confirmed 2026-12-09: Obsidian plugin. Nothing gets built until you approve it.
 > Replaces v1 (Windows app, approved 2026-11-26), which you can still read at tag [`v0.0.1`](https://github.com/revanthsaie/executiveAssistant/blob/v0.0.1/docs/plan.md).
 > Mode: **builder** (Claude writes the code; retrieval design explained as we go)
 
@@ -207,13 +207,13 @@ Time budget: 1–2 h weekday evenings, ~3 h/day at weekends. Each task is 30–6
 
 | # | Milestone | Done when | Target |
 |---|---|---|---|
-| **M0** | **De-risk spike** | A "hello" view opens in Obsidian **on the work laptop** and shows the note count. Ollama runs one prompt there, or IT has said no to it | **Sun 2026-12-06** (was 30 Nov) |
-| **M1** | **Task dashboard** | Every open task listed by date folder, oldest first, with counts, filters, click-to-open at the line, auto-refresh. Works on the real vault. First scan of 2,000 fake notes in under 2 s on the Mac | **Sun 2026-12-13** |
-| **M2** | **Keyword search** | Type words → ranked notes with highlighted snippets in < 0.5 s; filter by folder or date | **Sun 2026-12-27** (holiday buffer) |
-| **M3** | **Ask my vault** | Ask a question → local answer with clickable links to notes; Haiku toggle works; model picked by a small test set | **Sun 2027-01-17** |
-| **M4** | **Daily briefing → v1.0** | Morning view: open tasks, tasks open > N days, yesterday's notes. One week of daily use | **Sun 2027-01-31** |
+| **M0** | **De-risk spike** | A "hello" view opens in Obsidian **on the work laptop** and shows the note count. Ollama runs one prompt there, or IT has said no to it | **Sun 2026-12-20** (was 30 Nov, then 6 Dec) |
+| **M1** | **Task dashboard** | Every open task listed by date folder, oldest first, with counts, filters, click-to-open at the line, auto-refresh. Works on the real vault. First scan of 2,000 fake notes in under 2 s on the Mac | **Sun 2026-12-27** |
+| **M2** | **Keyword search** | Type words → ranked notes with highlighted snippets in < 0.5 s; filter by folder or date | **Sun 2027-01-10** (holiday buffer) |
+| **M3** | **Ask my vault** | Ask a question → local answer with clickable links to notes; Haiku toggle works; model picked by a small test set | **Sun 2027-01-31** |
+| **M4** | **Daily briefing → v1.0** | Morning view: open tasks, tasks open > N days, yesterday's notes. One week of daily use | **Sun 2027-02-14** |
 
-Only M0 moves. M1 keeps its date because Obsidian already provides file reading, change events and opening notes, which v1 had to build. If IT hasn't answered by 6 Dec, M0 stays open and you decide whether M1 coding starts on the Mac meanwhile.
+All dates moved two weeks on 2026-12-09: 6 Dec passed with plan v2 still unapproved. The gaps between milestones are unchanged; M1 stays one week after M0 because Obsidian already provides file reading, change events and opening notes, which v1 had to build. If IT hasn't answered by 20 Dec, M0 stays open and you decide whether M1 coding starts on the Mac meanwhile.
 
 ### M0 task breakdown
 
@@ -240,7 +240,7 @@ Only M0 moves. M1 keeps its date because Obsidian already provides file reading,
 | D2 | Styling | Plain CSS with Obsidian's variables |
 | D3 | M2 | Keep, as the ranked index M3 needs |
 | D4 | `.exe` code | Remove from `develop`; it stays at tag `v0.0.1` (§10) |
-| D5 | Dates | M0 → Sun 6 Dec 2026, M1–M4 unchanged |
+| D5 | Dates | M0 → Sun 20 Dec 2026, then M1 27 Dec, M2 10 Jan, M3 31 Jan, M4 14 Feb (§7) |
 
 **Open**
 1. **IT:** may a self-written plugin run in Obsidian on the laptop? May community plugins be turned on? Is Ollama allowed? May note excerpts go to the enterprise Claude account? (All in the IT request.)

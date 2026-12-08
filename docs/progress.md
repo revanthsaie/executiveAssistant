@@ -43,3 +43,16 @@
 1. You: approve plan v2 or change D1–D5 (plan §8).
 2. You: send the IT request, and on the laptop note the Community plugins state and the Obsidian version. Nothing goes on the laptop before IT's yes.
 3. You: install Obsidian on the Mac. Then Claude builds the fake vault generator and the plugin skeleton (M0 tasks 4–5).
+
+## 2026-12-09 — Session 3: route confirmed, dates moved
+**Done**
+- You confirmed the route: **Obsidian plugin** (other options re-listed: browser page, signed `.exe`, Store package, no code).
+- Plan v2 dates moved two weeks because 6 Dec passed: M0 20 Dec, M1 27 Dec, M2 10 Jan, M3 31 Jan, M4 14 Feb. Removed a stray typo line from the plan.
+- **Behind:** M0 was due 30 Nov. Plan v2 is still not approved.
+
+**Where we stopped:** plan v2 waits for your approval of D1–D5 (plan §8). No code written.
+
+**Next steps**
+1. You: approve plan v2 (D1–D5), or name the one pick to change.
+2. You: send the IT request; on the laptop, note the Community plugins state and the Obsidian version.
+3. You: install Obsidian on the Mac. Then Claude starts M0 tasks 4–5.

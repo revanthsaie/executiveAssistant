@@ -6,7 +6,7 @@ Done when: a "hello" `.exe` built by GitHub Actions opens on the work laptop, an
 - [x] Project skeleton + Git
 - [x] Conda env `executiveAssistant` (Python 3.12.16)
 - [x] Plan approved (stack A)
-- [ ] **You: approve plan v2 (Obsidian plugin, [docs/plan.md](docs/plan.md)).** On approval, the open items below are replaced by plan v2 §7 and the target moves to Sun 2026-12-06
+- [ ] **You: approve plan v2 (Obsidian plugin, [docs/plan.md](docs/plan.md)).** On approval, the open items below are replaced by plan v2 §7 and the target moves to Sun 2026-12-20 (route confirmed 2026-12-09: Obsidian plugin)
 - [x] Plan §8 Q1 (folders and task format, 2026-11-29). Q2–Q3 go to IT; Q4 was answered 2026-11-26
 - [ ] Fake sample vault generator
 - [x] Minimal FastAPI + pywebview "hello" window on the Mac (+ PyInstaller spec test-built on Mac)
