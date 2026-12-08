@@ -1,0 +1,27 @@
+{
+  "name": "executive-assistant",
+  "version": "0.0.2",
+  "private": true,
+  "description": "Obsidian plugin: every task in the vault at a glance. Read-only.",
+  "type": "module",
+  "scripts": {
+    "vault": "python scripts/make_sample_vault.py",
+    "dev": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && node esbuild.config.mjs production"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "6.0.3"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

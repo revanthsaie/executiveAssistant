@@ -1,0 +1,22 @@
+/* Executive Assistant plugin styles.
+   Only Obsidian's CSS variables, so the view follows the theme and dark mode
+   (plan v2 D2). Every class starts with "ea-" to avoid clashing with others. */
+
+.ea-hello {
+  padding: var(--size-4-4);
+}
+
+.ea-count {
+  margin: var(--size-4-2) 0;
+}
+
+.ea-count-number {
+  font-size: 2em;
+  font-weight: var(--font-bold);
+  color: var(--text-accent);
+}
+
+.ea-muted {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}

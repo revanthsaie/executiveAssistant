@@ -1,0 +1,10 @@
+{
+  "id": "executive-assistant",
+  "name": "Executive Assistant",
+  "version": "0.0.2",
+  "minAppVersion": "0.16.0",
+  "description": "Shows every task in your vault at a glance. Read-only: it never changes your notes.",
+  "author": "revanthsaie",
+  "authorUrl": "https://github.com/revanthsaie",
+  "isDesktopOnly": true
+}
