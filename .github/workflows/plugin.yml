@@ -1,0 +1,96 @@
+# Builds the Obsidian plugin on a GitHub-hosted Linux machine.
+# - Every push to develop/main and every PR: lint (read-only + no-network guard) and build.
+#   The zip is attached to the run as an artifact.
+# - Pushing a tag like v0.0.2: also attests the files (ties them to this commit)
+#   and publishes a GitHub Release with the zip and the three plugin files.
+#   The tag must match "version" in manifest.json and package.json.
+name: Plugin
+
+on:
+  push:
+    branches: [develop, main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint (read-only, no network)
+        run: npm run lint
+
+      - name: Type-check and build
+        run: npm run build
+
+      - name: Check the tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for f in manifest.json package.json; do
+            v=$(node -p "require('./$f').version")
+            if [ "$v" != "$tag" ]; then
+              echo "::error::$f has version $v, but the tag is $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
+
+      - name: Zip the plugin folder
+        run: |
+          mkdir -p dist/executive-assistant
+          cp build/main.js build/manifest.json build/styles.css dist/executive-assistant/
+          (cd dist && zip -r ../executive-assistant.zip executive-assistant)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: executive-assistant
+          path: executive-assistant.zip
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # create the Release
+      id-token: write      # sign the attestation
+      attestations: write  # store the attestation
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: executive-assistant
+
+      - name: Unpack the three plugin files
+        run: unzip -j executive-assistant.zip -d files
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            executive-assistant.zip
+            files/main.js
+            files/manifest.json
+            files/styles.css
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME"
+          executive-assistant.zip files/main.js files/manifest.json files/styles.css
+          --repo "$GITHUB_REPOSITORY"
+          --title "$GITHUB_REF_NAME"
+          --generate-notes
