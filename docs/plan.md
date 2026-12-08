@@ -244,7 +244,7 @@ All dates moved two weeks on 2026-12-09: 6 Dec passed with plan v2 still unappro
 
 **Open**
 1. **IT:** may a self-written plugin run in Obsidian on the laptop? May community plugins be turned on? Is Ollama allowed? May note excerpts go to the enterprise Claude account? (All in the IT request.)
-2. **Community plugins state and Obsidian version** on the laptop (M0 task 2). The version sets `minAppVersion` in the manifest.
+2. **Community plugins state and Obsidian version** on the laptop (M0 task 2). The version sets `minAppVersion` in the manifest; for now it is `0.16.0`, the newest `@since` among the APIs the skeleton uses (obsidian.d.ts 1.16.0).
 3. **Enterprise Claude access:** a direct API key or a company gateway URL? (Needed by M3.)
 4. **Where the vault folder is synced, if at all** (OneDrive, Git, none). It decides where M3's index may live. (Needed by M3.)
 

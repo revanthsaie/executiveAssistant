@@ -57,3 +57,20 @@
 **Next steps**
 1. You: send the IT request; on the laptop, note the Community plugins state and the Obsidian version.
 2. You: install Obsidian on the Mac. Then Claude starts M0 tasks 4–5.
+
+## 2026-12-09 — Session 3 (cont.): M0 code tasks
+**Done** (one branch per task, stacked on `develop`, all committed locally, nothing pushed)
+- Task 8: retired the `.exe` code (`chore/retire-exe-code`). Still readable at tag `v0.0.1`.
+- Task 4: `scripts/make_sample_vault.py` (`feature/sample-vault`). 2,000 notes in 0.2 s, deterministic per seed and end date, refuses folders it didn't create, writes expected counts to `.fake-vault.json`.
+- Task 5: plugin skeleton (`feature/plugin-skeleton`). Build 225 KB minified. Loaded in Node with a stubbed Obsidian API: registers the view, ribbon icon and command, opens a tab. **React rendering not yet seen in Obsidian** (task 6).
+- Task 7: lint guard (`chore/read-only-lint`). Caught all 14 deliberate violations in a throwaway test file.
+- Task 9 (workflow only): `.github/workflows/plugin.yml` (`chore/release-workflow`). Build and zip steps dry-run locally; the workflow itself runs only after a push.
+- README, CHANGELOG, TODO updated (`docs/m0-plugin-readme`).
+- Versions: TypeScript 6.0.3, not 7, because typescript-eslint 8.75 supports `<6.1`. npm's install-script prompt: esbuild's postinstall denied (not needed; its binary comes from an optional package).
+
+**Where we stopped:** M0 tasks 2, 3, 6, the `v0.0.2` release and 10 are left. All need you.
+
+**Next steps**
+1. You: send the IT request; note the laptop's Community plugins state and Obsidian version.
+2. You: install Obsidian on the Mac (or let Claude do it with Homebrew), then task 6: `npm run vault`, `npm run dev`, open `sample_vault/` in Obsidian.
+3. Then: push `develop`, PR `develop` → `main`, tag `v0.0.2` (each needs your OK).

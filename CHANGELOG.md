@@ -4,6 +4,12 @@ All notable changes per milestone release. Format: Added / Changed / Fixed.
 
 ## [Unreleased]
 
+### Added
+- Obsidian plugin skeleton (`executive-assistant`): a ribbon icon and a command open a tab with a live note count (React inside Obsidian's `ItemView`).
+- `scripts/make_sample_vault.py`: fake vault with 2,000 notes in the real vault's shape, plus the expected task counts for M1 checks.
+- Lint guard (`npm run lint`): no vault writes, no network calls, allow-listed imports.
+- GitHub Actions workflow `plugin.yml`: lint and build on every push; on `v*` tags, an attested Release with the zip and the three plugin files.
+
 ### Removed
 - Windows app code (FastAPI backend, pywebview launcher, React/Vite hello screen, PyInstaller recipe, Windows build workflow). IT blocks the unsigned `.exe`; plan v2 delivers an Obsidian plugin instead. The old code stays readable at tag `v0.0.1`.
 

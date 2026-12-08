@@ -7,12 +7,14 @@ Done when: a "hello" view opens in Obsidian **on the work laptop** and shows the
 - [x] 1. Approve plan v2 (D1–D5), 2026-12-09
 - [ ] 2. **You:** send the IT request (self-written plugin, community plugins on, Ollama, Haiku). On the laptop, note the Community plugins state and the Obsidian version. Nothing goes on the laptop before IT's yes
 - [ ] 3. **You:** install Obsidian on the Mac
-- [ ] 4. Fake vault generator, `scripts/make_sample_vault.py` (plan §2)
-- [ ] 5. Plugin skeleton: manifest, esbuild, React hello view with the note count
-- [ ] 6. Load it in Obsidian on the Mac and check it
-- [ ] 7. Lint check: no write calls, no network calls
-- [ ] 8. Retire the `.exe` code (plan §10); update README, `environment.yml`, `.gitignore`
+- [x] 4. Fake vault generator, `scripts/make_sample_vault.py` (plan §2)
+- [x] 5. Plugin skeleton: manifest, esbuild, React hello view with the note count (load-tested with a stubbed API; React not yet seen in Obsidian)
+- [ ] 6. Load it in Obsidian on the Mac and check it (needs task 3)
+- [x] 7. Lint check: no write calls, no network calls (`npm run lint`)
+- [x] 8. Retire the `.exe` code (plan §10); update README, `environment.yml`, `.gitignore`
 - [ ] 9. Release workflow: zip of the three files + attestation; release `v0.0.2`
+  - [x] Workflow `.github/workflows/plugin.yml` written, steps dry-run locally
+  - [ ] Release `v0.0.2`: after task 6, via the `develop` → `main` PR and tag (needs your OK)
 - [ ] 10. **After IT's yes:** install on the laptop, open the view, run one Ollama prompt if allowed
 
 Open questions: plan §8 (IT answers, laptop plugin state and version, Claude access, vault sync).
