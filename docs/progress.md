@@ -68,9 +68,13 @@
 - README, CHANGELOG, TODO updated (`docs/m0-plugin-readme`).
 - Versions: TypeScript 6.0.3, not 7, because typescript-eslint 8.75 supports `<6.1`. npm's install-script prompt: esbuild's postinstall denied (not needed; its binary comes from an optional package).
 
-**Where we stopped:** M0 tasks 2, 3, 6, the `v0.0.2` release and 10 are left. All need you.
+- `develop` fast-forwarded to `fae8f3e` (your OK).
+- Task 3: Obsidian 1.15.1 installed on the Mac with Homebrew (your OK).
+- Task 6: **passed.** Opened `sample_vault/` in Obsidian, trusted it, clicked the ribbon icon: the tab shows **2,000 notes**. Adding a note made it 2,001, removing it 2,000 again. The minified release build (`build/`) shows the same after a reload, and the tab is restored on reload.
+
+**Where we stopped:** M0 code is done and checked on the Mac. Left: task 2 (IT request), the `v0.0.2` release, and task 10 (laptop, after IT's yes).
 
 **Next steps**
 1. You: send the IT request; note the laptop's Community plugins state and Obsidian version.
-2. You: install Obsidian on the Mac (or let Claude do it with Homebrew), then task 6: `npm run vault`, `npm run dev`, open `sample_vault/` in Obsidian.
-3. Then: push `develop`, PR `develop` → `main`, tag `v0.0.2` (each needs your OK).
+2. Push `develop` (first run of `plugin.yml`), then PR `develop` → `main` and tag `v0.0.2`. Each needs your OK.
+3. After IT's yes: task 10 on the laptop.
