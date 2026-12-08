@@ -50,9 +50,10 @@
 - Plan v2 dates moved two weeks because 6 Dec passed: M0 20 Dec, M1 27 Dec, M2 10 Jan, M3 31 Jan, M4 14 Feb. Removed a stray typo line from the plan.
 - **Behind:** M0 was due 30 Nov. Plan v2 is still not approved.
 
-**Where we stopped:** plan v2 waits for your approval of D1–D5 (plan §8). No code written.
+- **Plan v2 approved** with all recommended picks (D1–D5). TODO.md now lists plan v2's M0 tasks.
+
+**Where we stopped:** plan v2 approved, M0 due Sun 20 Dec. No code written.
 
 **Next steps**
-1. You: approve plan v2 (D1–D5), or name the one pick to change.
-2. You: send the IT request; on the laptop, note the Community plugins state and the Obsidian version.
-3. You: install Obsidian on the Mac. Then Claude starts M0 tasks 4–5.
+1. You: send the IT request; on the laptop, note the Community plugins state and the Obsidian version.
+2. You: install Obsidian on the Mac. Then Claude starts M0 tasks 4–5.

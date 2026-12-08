@@ -1,6 +1,6 @@
 # Executive Assistant — Plan v2 (Obsidian plugin)
 
-> Status: **DRAFT v2, waiting for your approval** (2026-11-29; dates moved 2026-12-09). Route confirmed 2026-12-09: Obsidian plugin. Nothing gets built until you approve it.
+> Status: **APPROVED v2** (drafted 2026-11-29, dates moved and approved 2026-12-09, D1–D5 as recommended in §8).
 > Replaces v1 (Windows app, approved 2026-11-26), which you can still read at tag [`v0.0.1`](https://github.com/revanthsaie/executiveAssistant/blob/v0.0.1/docs/plan.md).
 > Mode: **builder** (Claude writes the code; retrieval design explained as we go)
 
@@ -232,9 +232,9 @@ All dates moved two weeks on 2026-12-09: 6 Dec passed with plan v2 still unappro
 
 ## 8. Decisions and open questions
 
-**Decide when approving**
+**Decided 2026-12-09** (all as recommended)
 
-| # | Decision | My recommendation |
+| # | Decision | Choice |
 |---|---|---|
 | D1 | Build tool | esbuild |
 | D2 | Styling | Plain CSS with Obsidian's variables |

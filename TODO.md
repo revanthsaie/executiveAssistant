@@ -1,18 +1,24 @@
 # TODO
 
-## Current milestone: M0 — De-risk spike (target Sun 2026-11-30)
-Done when: a "hello" `.exe` built by GitHub Actions opens on the work laptop, and Ollama runs one prompt there.
+## Current milestone: M0 — De-risk spike (target Sun 2026-12-20)
+Plan v2 (Obsidian plugin), approved 2026-12-09. Details in [docs/plan.md](docs/plan.md) §7.
+Done when: a "hello" view opens in Obsidian **on the work laptop** and shows the note count. Ollama runs one prompt there, or IT has said no to it.
 
-- [x] Project skeleton + Git
-- [x] Conda env `executiveAssistant` (Python 3.12.16)
-- [x] Plan approved (stack A)
-- [ ] **You: approve plan v2 (Obsidian plugin, [docs/plan.md](docs/plan.md)).** On approval, the open items below are replaced by plan v2 §7 and the target moves to Sun 2026-12-20 (route confirmed 2026-12-09: Obsidian plugin)
-- [x] Plan §8 Q1 (folders and task format, 2026-11-29). Q2–Q3 go to IT; Q4 was answered 2026-11-26
-- [ ] Fake sample vault generator
-- [x] Minimal FastAPI + pywebview "hello" window on the Mac (+ PyInstaller spec test-built on Mac)
-- [x] Actions workflow written (`.github/workflows/build-windows.yml`)
-- [x] Public GitHub repo, `main` + `develop` pushed
-- [x] M0 release PR #1 merged, tag `v0.0.1`, Windows build OK (~1.5 min, 17 MB zip)
-- [ ] You: run the `.exe` on the work laptop; install Ollama, run one prompt
-  - **Blocked 2026-11-29:** the laptop doesn't allow the unsigned `.exe`. Route changed to an Obsidian plugin; nothing goes on the laptop before IT's yes
-  - [ ] You: send the IT request (self-written plugin, community plugins on, Ollama, Haiku)
+- [x] 1. Approve plan v2 (D1–D5), 2026-12-09
+- [ ] 2. **You:** send the IT request (self-written plugin, community plugins on, Ollama, Haiku). On the laptop, note the Community plugins state and the Obsidian version. Nothing goes on the laptop before IT's yes
+- [ ] 3. **You:** install Obsidian on the Mac
+- [ ] 4. Fake vault generator, `scripts/make_sample_vault.py` (plan §2)
+- [ ] 5. Plugin skeleton: manifest, esbuild, React hello view with the note count
+- [ ] 6. Load it in Obsidian on the Mac and check it
+- [ ] 7. Lint check: no write calls, no network calls
+- [ ] 8. Retire the `.exe` code (plan §10); update README, `environment.yml`, `.gitignore`
+- [ ] 9. Release workflow: zip of the three files + attestation; release `v0.0.2`
+- [ ] 10. **After IT's yes:** install on the laptop, open the view, run one Ollama prompt if allowed
+
+Open questions: plan §8 (IT answers, laptop plugin state and version, Claude access, vault sync).
+
+## Done before plan v2 (v1, Windows `.exe`)
+- [x] Project skeleton + Git, conda env `executiveAssistant` (Python 3.12.16)
+- [x] FastAPI + pywebview "hello" window, Actions Windows build, public repo, release `v0.0.1` (PR #1)
+- [x] Plan §8 Q1: folders and task format (2026-11-29)
+- [x] Laptop test of `v0.0.1`: **blocked by IT** (2026-11-29). Route changed to an Obsidian plugin
